@@ -177,8 +177,8 @@ lies within 0.07% of the minimum that decides it and that the two minima differ 
 | Largest price difference, reference (pp) | 2.69e-5 | 2.91e-5 | reproduced |
 | ... estimated shrinkage, sample (pp) | 1.01e-5, 4.32e-7 | 2.3e-7, 6.8e-7 | reproduced (both near zero) |
 | Tied stocks: minimum, median, maximum | 3, 9, 18 | 3, 9, 18 | reproduced |
-| Stationarity and balance residuals | below 2e-13 | below 4e-18, 1e-17 | reproduced |
-| Relative stress-limit residual | below 1e-14 | at most 6.7e-16 | reproduced |
+| Stationarity and balance residuals | below 2e-13 | at most 3.4e-18, 3.5e-17 | reproduced |
+| Relative stress-limit residual | below 1e-14 | at most 2.6e-15 | reproduced |
 | Smallest margin ρ | 0.0051 | 0.0036 (positive) | partially reproduced |
 
 Decisions at which the condition is verified at 10% / 30% / 50% / 70% (Table S2):
@@ -197,7 +197,7 @@ decisions; slack limit: 80 / 86 (reproduced). Median κ: 0.0937 / 0.0883 (reprod
 | Error distribution (Table S6) | 90th percentile (%) | Below 1% / above 10% | Verdict |
 |---|---|---|---|
 | Binding, 0.10% | 2.864 / 2.936 | 148, 8 / 144, 11 | partially reproduced (count above 10%) |
-| Binding, 0.03% | 0.654 / 0.666 | 172, 1 / 164, 2 | partially reproduced (count above 10%) |
+| Binding, 0.03% | 0.654 / 0.666 | 172, 1 / 164, 2 | not reproduced (count above 10%); cause not identified |
 | Slack, 0.10% | 0.894 / 0.902 | 72, 4 / 77, 4 | reproduced |
 | Slack, 0.03% | 0.075 / 0.186 | 78, 1 / 83, 1 | not reproduced (90th percentile); cause not identified |
 
@@ -280,10 +280,23 @@ The reduction increases with the protection required, as in the paper.
 - **Bootstrap seed and synthetic design.** The paper specifies neither a random seed nor a
   synthetic experiment; both are set in `src/config.py`.
 
+- **Material gaps to the paper.**
+  - Gross tightening at the 50% requirement: 28 successes against 18, median reallocation
+    price on them 38.35% against 25.40%, and 23 and 5 decisions in the "both routes" and
+    "gross only" cells of Table S4 against 15 and 3 (at 30%, 4 "gross only" decisions
+    against 6 are only a partial match). Incomplete coverage of delisted names contributes
+    (coverage check above); its full effect was not identified.
+  - One of 1,052 feasibility comparisons is not settled by the two bounds (70% requirement,
+    16 April 2004); the minimum of U equals the exact minimum there, so the gap comes from
+    the selected stocks on that date.
+  - Table S6: the 90th percentile of the error with a slack limit at 0.03% and the count of
+    errors above 10% with a binding limit at 0.03%; the cause was not identified.
+
 ## Not reproduced
 
 - Table S1 (the list of decision dates without complete subsequent returns): only the number
   of such decisions is reported here.
 - Table S8 (Table 4 with estimation windows of 60 and 30 sessions), Table S9 (three baskets
   under the 50% requirement) and Table S10 (other gross limits): these supplementary
-  robustness variations were not computed.
+  robustness variations change the estimation window, the basket construction or the
+  mandate; the repository covers the headline configuration of Sections 6.1–6.6 only.
