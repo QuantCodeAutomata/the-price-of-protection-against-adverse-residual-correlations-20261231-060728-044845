@@ -1,0 +1,13 @@
+{
+  "critical_cone_dimension": 0,
+  "M": 0.0,
+  "B_g": -1.0623306233062337,
+  "W_g": 0.6845528455284544,
+  "linear_price_coefficient": 1.5518606492478255,
+  "largest_multiplier": 1.5518606494591933,
+  "max_holding_difference_between_policies": 2.7194868579272224e-10,
+  "reallocation_slope_small": 1.5571891544132124,
+  "gross_tightening_slope_small": 1.5571856663781807,
+  "reallocation_slope_headline": 2.652747193417053,
+  "gross_tightening_slope_headline": 2.652747175135237
+}

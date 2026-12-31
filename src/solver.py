@@ -40,3 +40,13 @@ def solve(problem: cp.Problem, **settings: float | bool) -> bool:
     if problem.status in (cp.INFEASIBLE, cp.INFEASIBLE_INACCURATE):
         return False
     raise SolverError(f"solver status {problem.status}")
+
+
+def solve_robust(problem: cp.Problem) -> bool:
+    """``solve`` under each of RETRY_SETTINGS in turn until one does not fail."""
+    for settings in RETRY_SETTINGS[:-1]:
+        try:
+            return solve(problem, **settings)
+        except SolverError:
+            continue
+    return solve(problem, **RETRY_SETTINGS[-1])

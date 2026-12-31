@@ -3,7 +3,8 @@ import pytest
 
 from src import config
 from src.four_stock import fitted_optimal_t, four_stock_model, portfolio_from_t_g, signal_mandate
-from src.mandate import critical_basis, min_variance
+from src.mandate import critical_basis, gross_path, min_variance
+from src.policies import largest_stress_multiplier, local_coefficients
 from src.worst_case import bound_U, fitted_variance, worst_case_variance
 
 
@@ -29,3 +30,21 @@ def test_fixing_the_combined_position_removes_the_critical_cone():
     solution = min_variance(model, mandate)
     assert solution.binding
     assert critical_basis(mandate, solution).shape[1] == 0
+
+
+def test_linear_price_coefficient_is_the_largest_multiplier_of_the_variant():
+    model = four_stock_model()
+    mandate = signal_mandate(fitted_optimal_t(config.FOUR_STOCK_GROSS_LIMIT))
+    solution = min_variance(model, mandate)
+    local = local_coefficients(model, mandate, solution, gross_path(model, mandate))
+    largest = largest_stress_multiplier(model, mandate, solution.x, local.psi)
+    assert largest == pytest.approx(1.55186, abs=1e-5)
+
+
+def test_without_the_added_constraint_the_multiplier_starts_at_zero():
+    model, mandate = four_stock_model(), signal_mandate()
+    solution = min_variance(model, mandate)
+    local = local_coefficients(model, mandate, solution, gross_path(model, mandate))
+    largest = largest_stress_multiplier(model, mandate, solution.x, local.psi)
+    assert largest == pytest.approx(0.0, abs=1e-8)
+    assert local.M == pytest.approx(3.5734, abs=5e-5)

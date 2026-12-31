@@ -10,7 +10,7 @@ import scipy.linalg
 
 from src import config
 from src.model import StockModel
-from src.solver import solve
+from src.solver import solve, solve_robust
 
 
 class TieTest(NamedTuple):
@@ -82,11 +82,27 @@ def residual_worst_case(x: np.ndarray, model: StockModel) -> tuple[float, np.nda
     y = cp.Variable(x.size)
     constraint = residual_constraint(x / norm, y, model)
     problem = cp.Problem(cp.Minimize(cp.sum(y)), [constraint])
-    solve(problem)
+    solve_robust(problem)
     Q = null_basis(model.w)
     Z = constraint.dual_value[: Q.shape[1], : Q.shape[1]]
     K = Q @ ((Z + Z.T) / 2.0) @ Q.T
     return float(problem.value) * norm**2, K
+
+
+def certified_upper_bound(x: np.ndarray, model: StockModel) -> float:
+    """An upper bound on H(x) from a point of the dual (28) that is exactly feasible.
+
+    The solver's y is shifted by the most negative eigenvalue of
+    Q' diag(y) Q - u u', so the bound holds up to rounding whatever the accuracy
+    of the solution.
+    """
+    norm = float(np.linalg.norm(model.d * x))
+    y = cp.Variable(x.size)
+    solve_robust(cp.Problem(cp.Minimize(cp.sum(y)), [residual_constraint(x / norm, y, model)]))
+    Q = null_basis(model.w)
+    u = Q.T @ (model.d * x / norm)
+    smallest = float(np.linalg.eigvalsh(Q.T @ np.diag(y.value) @ Q - np.outer(u, u)).min())
+    return float(y.value.sum() + x.size * max(-smallest, 0.0)) * norm**2
 
 
 def worst_case_variance(x: np.ndarray, model: StockModel) -> float:

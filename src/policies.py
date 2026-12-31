@@ -4,6 +4,7 @@ from typing import NamedTuple
 
 import cvxpy as cp
 import numpy as np
+from scipy.optimize import linprog
 
 from src import config
 from src.mandate import Mandate, PathPoint, QPSolution, critical_basis
@@ -215,6 +216,32 @@ def local_coefficients(
     u_G = (path[1].x - path[0].x) / (path[0].gross - path[1].gross)
     mu = solution.gross_multiplier if solution.binding else 0.0
     return LocalCoefficients(M, float(mu), float(-psi @ u_G), u_G, u_R, psi)
+
+
+def largest_stress_multiplier(
+    model: StockModel, mandate: Mandate, x0: np.ndarray, psi: np.ndarray
+) -> float:
+    """Largest nu >= 0 with 0 in grad B(x0) + nu psi + N_X(x0) (Proposition 3).
+
+    Solved as a linear programme for a portfolio without zero positions, where the
+    normal cone is E' lam + tau sgn(x0), tau >= 0.
+
+    Args:
+        psi: gradient of W at x0.
+    """
+    if np.abs(x0).min() <= config.ZERO_WEIGHT_TOL:
+        raise ValueError("a zero position: the normal cone is not covered")
+    m = mandate.e.size
+    binding = np.abs(x0).sum() >= mandate.gross_limit - config.ZERO_WEIGHT_TOL
+    A = np.column_stack([mandate.E.T, psi, np.sign(x0)])
+    bounds = [(None, None)] * m + [(0.0, None), (0.0, None if binding else 0.0)]
+    objective = np.zeros(m + 2)
+    objective[m] = -1.0
+    result = linprog(objective, A_eq=A, b_eq=-2.0 * model.V @ x0, bounds=bounds,
+                     method="highs")
+    if not result.success:
+        raise ValueError(f"multiplier programme failed: {result.message}")
+    return float(result.x[m])
 
 
 def _bound_variables(

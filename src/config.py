@@ -88,7 +88,7 @@ SYNTHETIC_SEED = 12345
 # Numbers of assets of the synthetic instances (not specified in the paper).
 SYNTHETIC_SIZES = (3, 4, 5, 8, 12, 20)
 # Instances per size, count (not specified in the paper).
-SYNTHETIC_INSTANCES = 8
+SYNTHETIC_INSTANCES = 20
 # Random portfolios per instance in the inequality battery (not specified in the paper).
 SYNTHETIC_PORTFOLIOS = 40
 # Gross limit of the synthetic mandate, sum of absolute weights (Section 6.1 value).
@@ -97,6 +97,14 @@ SYNTHETIC_GROSS_LIMIT = 1.5
 SYNTHETIC_THETAS = (0.1, 0.5, 0.9)
 # Relative tolerance of the inequality checks (not specified in the paper).
 INEQUALITY_TOL = 1e-6
+# Equality W = U is certified when the adverse matrix K* attains L^2 within this
+# relative error (not specified in the paper).
+ATTAINMENT_TOL = 1e-9
+# Strict inequality W < U is certified when an exactly feasible dual point of (28)
+# lies below L^2 by this relative amount (not specified in the paper).
+STRICT_GAP_TOL = 1e-12
+# Accuracy to which test (27) must be met at a solver solution (not specified in the paper).
+SYNTHETIC_KKT_TOL = 1e-5
 
 # ---------------------------------------------------------------- exp_2 (Section 5, S3)
 # Number of stocks (Section 5).
@@ -117,3 +125,7 @@ FOUR_STOCK_SIGNAL_EXPOSURE = 0.70
 FOUR_STOCK_GROSS_LIMIT = 1.5
 # Proportional reduction of worst-case variance (Section 5).
 FOUR_STOCK_REDUCTION = 0.01
+# Points of the price curves up to the largest reduction of gross tightening (figure only).
+FOUR_STOCK_CURVE_POINTS = 30
+# Small reduction used to check the linear price of the added constraint (not specified).
+FOUR_STOCK_SLOPE_REDUCTION = 1e-4
