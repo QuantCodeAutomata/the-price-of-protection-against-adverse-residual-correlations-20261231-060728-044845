@@ -177,19 +177,20 @@ def optimality_table(rows: pd.DataFrame) -> pd.DataFrame:
     """Verification of the optimality condition by fitted model and requirement."""
     table = []
     for (name, reduction), group in rows.groupby(["model", "requirement"], sort=False):
+        certified = group[group["verified"]]
         table.append({
             "model": name,
             "requirement": reduction,
             "requirement_met": int(len(group)),
             "condition_verified": int(group["verified"].sum()),
-            "max_price_difference_pp": float(group["price_difference_pp"].max()),
-            "min_ties": int(group["ties"].min()),
-            "median_ties": float(group["ties"].median()),
-            "max_ties": int(group["ties"].max()),
-            "min_rho": float(group["rho"].min()),
-            "max_stationarity_residual": float(group["stationarity"].max()),
-            "max_balance_residual": float(group["balance"].max()),
-            "max_stress_residual": float(group["stress_residual"].max()),
+            "max_price_difference_pp": float(certified["price_difference_pp"].max()),
+            "min_ties": int(certified["ties"].min()),
+            "median_ties": float(certified["ties"].median()),
+            "max_ties": int(certified["ties"].max()),
+            "min_rho": float(certified["rho"].min()),
+            "max_stationarity_residual": float(certified["stationarity"].max()),
+            "max_balance_residual": float(certified["balance"].max()),
+            "max_stress_residual": float(certified["stress_residual"].max()),
         })
     return pd.DataFrame(table)
 

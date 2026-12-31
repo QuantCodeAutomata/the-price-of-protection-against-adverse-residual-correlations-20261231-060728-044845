@@ -5,7 +5,7 @@
   "median_beta_after": 0.45498338719847975,
   "median_H_fall_pct": 60.42339822057521,
   "min_H_fall_pct": 53.24196435949655,
-  "max_abs_relative_stress_error": 1.397498476940484e-07,
+  "max_abs_relative_stress_error": 1.3974606782873877e-07,
   "decisions_reallocation_cheaper_than_index": 155,
   "decisions_reallocation_cheaper_than_tightening": 28,
   "decisions_reallocation_not_cheaper_any_requirement": 0

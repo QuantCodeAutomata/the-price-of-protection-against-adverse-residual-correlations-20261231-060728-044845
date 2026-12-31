@@ -4,9 +4,9 @@
   "median_kappa_binding": 0.08826470377020537,
   "median_slope_check": 0.9999995168146122,
   "max_abs_slope_check_error": 0.008744168658723739,
-  "max_relative_stress_error": 7.830329651203893e-05,
+  "max_relative_stress_error": 9.960747304749162e-08,
   "median_tightening_price_scaling_binding": 0.2995330526450988,
-  "median_reallocation_price_scaling_binding": 0.08997899104922091,
+  "median_reallocation_price_scaling_binding": 0.08996898764848969,
   "median_tightening_price_scaling_slack": 0.08993862684582463,
-  "median_reallocation_price_scaling_slack": 0.09012645906671239
+  "median_reallocation_price_scaling_slack": 0.08994473345923501
 }
