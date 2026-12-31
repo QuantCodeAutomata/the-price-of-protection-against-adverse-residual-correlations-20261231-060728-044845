@@ -1,0 +1,5 @@
+alternative,decisions,median_price_reallocation,median_price_alternative,median_saving_pct,median_difference_pp,min_difference_pp
+towards_index,155,32.9194344,50.9660375,31.02044358,12.13277259,0.5165662094
+gross_tightening,28,38.35454506,47.36497364,25.42259334,10.9335712,2.832285402
+cheaper_of_two,160,34.80980075,49.36790141,26.31089691,10.4959984,0.5165662094
+all_reallocation_successes,210,46.54564954,,,,

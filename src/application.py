@@ -1,10 +1,15 @@
 """Per-decision set-up shared by the equity experiments (Section 6.1)."""
 
-from typing import Iterator, NamedTuple
+import logging
+from concurrent.futures import ProcessPoolExecutor
+from functools import partial
+from typing import Callable, Iterator, NamedTuple, TypeVar
 
 import numpy as np
 import pandas as pd
+from threadpoolctl import threadpool_limits
 
+from data.data_loader import MarketPanel, load_market_panel
 from src import config
 from src.mandate import Mandate, PathPoint, QPSolution, full_investment, gross_path, min_variance
 from src.model import (
@@ -14,8 +19,11 @@ from src.model import (
     fit_single_index,
     is_strictly_balanced,
 )
-from src.universe import Decision, decisions, training_returns
+from src.universe import Decision, decisions, following_returns, training_returns
 from src.worst_case import residual_worst_case
+
+
+LOGGER = logging.getLogger(__name__)
 
 
 class Setup(NamedTuple):
@@ -77,6 +85,47 @@ def setups(returns: pd.DataFrame, member: pd.DataFrame,
         yield prepare(returns, decision)
 
 
+def load_study() -> tuple[MarketPanel, list[Decision]]:
+    """The return panel of the paper and the stocks selected at its 263 decisions."""
+    panel = load_market_panel(config.PRICE_START, config.PANEL_END)
+    chosen = decisions(panel.returns, panel.member)
+    check_calendar(chosen, len(panel.returns))
+    LOGGER.info(
+        "panel %d sessions %s to %s, %d securities; %d decisions %s to %s, eligible %d to %d",
+        len(panel.returns), panel.returns.index[0].date(), panel.returns.index[-1].date(),
+        panel.returns.shape[1], len(chosen), chosen[0].date.date(), chosen[-1].date.date(),
+        min(c.eligible for c in chosen), max(c.eligible for c in chosen),
+    )
+    return panel, chosen
+
+
 def path_of(setup: Setup) -> list[PathPoint]:
     """The gross-tightening path of a decision."""
     return gross_path(setup.model, setup.mandate)
+
+
+Result = TypeVar("Result")
+# Returns panel of a worker process, set once so that it is not sent with every decision.
+_PANEL: pd.DataFrame | None = None
+
+
+def _start_worker(returns: pd.DataFrame) -> None:
+    global _PANEL
+    _PANEL = returns
+    threadpool_limits(1)
+
+
+def _run_decision(task: Callable[[Setup, np.ndarray | None], Result],
+                  decision: Decision) -> Result:
+    return task(prepare(_PANEL, decision), following_returns(_PANEL, decision))
+
+
+def map_decisions(task: Callable[[Setup, np.ndarray | None], Result], returns: pd.DataFrame,
+                  chosen: list[Decision], workers: int = config.WORKERS) -> list[Result]:
+    """``task(setup, following returns)`` at every decision, in date order.
+
+    Args:
+        task: module-level function, so that it can be sent to the worker processes.
+    """
+    with ProcessPoolExecutor(workers, initializer=_start_worker, initargs=(returns,)) as pool:
+        return list(pool.map(partial(_run_decision, task), chosen, chunksize=4))

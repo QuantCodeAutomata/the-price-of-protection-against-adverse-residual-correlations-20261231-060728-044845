@@ -1,0 +1,12 @@
+{
+  "decisions": 207,
+  "complete_decisions": 258,
+  "volatility_before_pct": 27.562027838557995,
+  "volatility_at_limit_pct": 22.962532397905395,
+  "variance_change_pct": -30.59076943653598,
+  "interval_low_pct": -36.6356056466624,
+  "interval_high_pct": -27.62415086544041,
+  "decisions_lower_variance": 193,
+  "median_reduction_pct": 36.028575330217684,
+  "variance_change_all_complete_pct": -24.18612518927816
+}

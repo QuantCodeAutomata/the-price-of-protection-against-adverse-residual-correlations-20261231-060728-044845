@@ -1,0 +1,10 @@
+{
+  "decisions": 263,
+  "median_eta_star": 0.9935078723891915,
+  "min_eta_star": 0.9640218331421245,
+  "median_excess_U_pct": 0.027830515282167845,
+  "max_excess_U_pct": 0.8567288647729709,
+  "coincidences_proposition_1": 94,
+  "coincidences_numerical": 94,
+  "disagreements_proposition_1_numerical": 0
+}

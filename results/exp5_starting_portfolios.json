@@ -1,0 +1,9 @@
+{
+  "decisions": 207,
+  "fitted_volatility_pct": 11.0214523905279,
+  "worst_case_volatility_pct": 27.6489396044972,
+  "realised_volatility_pct": 27.562027838557995,
+  "decisions_realised_above_fitted": 200,
+  "median_realised_to_fitted_volatility": 2.388799004111245,
+  "median_realised_to_worst_case_volatility": 0.7743529323418685
+}

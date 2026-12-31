@@ -51,6 +51,10 @@ TIE_TOL = 1e-9
 STRESS_REL_TOL = 1e-7
 # Residual below which the optimality condition is accepted (not specified in the paper).
 CONDITION_TOL = 1e-7
+# Resolution of the saved figures, dots per inch (not specified in the paper).
+FIGURE_DPI = 150
+# Worker processes over which the decisions are distributed, count (not specified in the paper).
+WORKERS = 4
 
 # ---------------------------------------------------------------- exp_3 (Sections 6.1-6.3)
 # Required proportional reductions of worst-case variance (Section 6.2).

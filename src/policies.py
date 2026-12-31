@@ -8,7 +8,7 @@ import numpy as np
 from src import config
 from src.mandate import Mandate, PathPoint, QPSolution, critical_basis
 from src.model import StockModel
-from src.solver import solve
+from src.solver import RETRY_SETTINGS, solve
 from src.worst_case import (fitted_variance, residual_constraint, residual_worst_case,
                             worst_case_variance)
 
@@ -76,10 +76,19 @@ def reallocation(
         residual_constraint(x, y, unit),
     ]
     problem = cp.Problem(cp.Minimize(cp.quad_form(x, cp.psd_wrap(model.V / scale))), constraints)
-    if not solve(problem):
-        raise ValueError("a feasible reallocation problem was reported infeasible")
-    _check_limit(x.value, model, stress_limit)
-    return x.value
+    # The limit binds at the optimum, so the distance of W from it measures the
+    # accuracy of a solution; other solver settings are tried until it is small.
+    best, best_gap = None, np.inf
+    for settings in RETRY_SETTINGS:
+        if not solve(problem, **settings):
+            raise ValueError("a feasible reallocation problem was reported infeasible")
+        gap = abs(worst_case_variance(x.value, model) / stress_limit - 1.0)
+        if gap < best_gap:
+            best, best_gap = x.value, gap
+        if best_gap <= config.STRESS_REL_TOL:
+            break
+    _check_limit(best, model, stress_limit)
+    return best
 
 
 def _segment_crossing(start: np.ndarray, end: np.ndarray, unit: StockModel) -> float | None:

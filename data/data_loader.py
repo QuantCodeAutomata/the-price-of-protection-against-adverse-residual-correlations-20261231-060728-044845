@@ -195,8 +195,8 @@ def _download_security(ticker: str, identity_date: str, start: str, end: str) ->
     """Closes of one identity, using Yahoo history only when it is verified."""
     try:
         close, detail = fetch_close(ticker, identity_date, start, end, True)
-    except NoDataError as exc:
-        return {"close": None, "reason": f"no data: {str(exc)[:200]}"}
+    except NoDataError:
+        return {"close": None, "reason": "no data for the identity in the period"}
     source, note = detail.get("data_source"), ""
     if source == "yahoo":
         try:

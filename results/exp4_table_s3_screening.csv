@@ -1,0 +1,5 @@
+requirement,met_by_min_U,excluded_by_min_J,undecided,met_by_exact_minimum,bound_contradicts_exact
+0.1,263,0,0,263,0
+0.3,259,4,0,259,0
+0.5,210,53,0,210,0
+0.7,59,203,1,59,0

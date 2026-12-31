@@ -1,0 +1,5 @@
+requirement,decisions_met,decisions_lower_variance,reduction_where_met_pct,common_decisions,reduction_common_pct,reduction_all_complete_pct
+0.1,258,230,4.800388334,59,6.06002355,4.800388334
+0.3,254,236,16.15964365,59,18.92976888,15.63114441
+0.5,207,193,30.59076944,59,30.67828603,24.18612519
+0.7,59,52,37.67050744,59,37.67050744,6.905488875

@@ -1,0 +1,24 @@
+{
+  "first_return": "2000-12-22",
+  "last_return": "2025-12-22",
+  "sessions": 6286,
+  "decisions": 263,
+  "first_decision": "2002-12-23",
+  "last_decision": "2025-11-19",
+  "eligible_first_decision": 237,
+  "eligible_median": 490.0,
+  "eligible_min": 237,
+  "eligible_max": 501,
+  "members_with_return_first_decision_pct": 48.97959183673469,
+  "members_with_return_median_pct": 99.6,
+  "distinct_selected_securities": 177,
+  "securities_in_panel": 1024,
+  "securities_with_a_valid_return": 1022,
+  "pass_return_screen": 977,
+  "pass_return_and_membership_screens": 960,
+  "securities_by_source": {
+    "yahoo": 514,
+    "massive": 510
+  },
+  "membership_intervals_without_data": 81
+}
