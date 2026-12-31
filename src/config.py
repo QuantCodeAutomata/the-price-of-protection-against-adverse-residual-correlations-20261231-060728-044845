@@ -62,6 +62,10 @@ REQUIRED_REDUCTIONS = (0.10, 0.30, 0.50, 0.70)
 # Reduction at which prices are compared (Section 6.3).
 HEADLINE_REDUCTION = 0.50
 
+# First decision year whose 500-return selection window lies wholly inside the coverage of
+# delisted securities (from September 2003); used by the coverage check only (not in the paper).
+COVERAGE_SPLIT_DATE = "2006-01-01"
+
 # ---------------------------------------------------------------- exp_4 (Sections 6.4-6.5)
 # Small proportional reductions of the leading-term comparison (Table 3).
 SMALL_REDUCTIONS = (0.001, 0.0003)
