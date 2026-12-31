@@ -9,7 +9,7 @@ from scipy.optimize import linprog
 from src import config
 from src.mandate import Mandate, PathPoint, QPSolution, critical_basis
 from src.model import StockModel
-from src.solver import RETRY_SETTINGS, solve
+from src.solver import EXACT_SETTINGS, solve
 from src.worst_case import (fitted_variance, residual_constraint, residual_worst_case,
                             worst_case_variance)
 
@@ -80,7 +80,7 @@ def reallocation(
     # The limit binds at the optimum, so the distance of W from it measures the
     # accuracy of a solution; other solver settings are tried until it is small.
     best, best_gap = None, np.inf
-    for settings in RETRY_SETTINGS:
+    for settings in EXACT_SETTINGS:
         if not solve(problem, **settings):
             raise ValueError("a feasible reallocation problem was reported infeasible")
         gap = abs(worst_case_variance(x.value, model) / stress_limit - 1.0)

@@ -2,11 +2,11 @@
   "decisions": 207,
   "complete_decisions": 258,
   "volatility_before_pct": 27.562027838557995,
-  "volatility_at_limit_pct": 22.962532426614757,
-  "variance_change_pct": -30.590769262975435,
-  "interval_low_pct": -36.635605274438284,
-  "interval_high_pct": -27.624150774355858,
+  "volatility_at_limit_pct": 22.96250877124587,
+  "variance_change_pct": -30.59091226985997,
+  "interval_low_pct": -36.63560229808763,
+  "interval_high_pct": -27.624387944096657,
   "decisions_lower_variance": 193,
-  "median_reduction_pct": 36.028575330217684,
-  "variance_change_all_complete_pct": -24.186125052055175
+  "median_reduction_pct": 36.02852090590435,
+  "variance_change_all_complete_pct": -24.186238118266836
 }

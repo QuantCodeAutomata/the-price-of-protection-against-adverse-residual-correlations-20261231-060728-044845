@@ -12,6 +12,9 @@ _TIGHT = {"tol_gap_abs": 1e-13, "tol_gap_rel": 1e-13, "tol_feas": 1e-13}
 RETRY_SETTINGS = ({}, {"equilibrate_enable": False}, _TIGHT,
                   _TIGHT | {"equilibrate_enable": False},
                   {"static_regularization_enable": False})
+# Order for the stress-constrained SDP of reallocation. Without equilibration and with
+# shorter steps its prices agree best with the portfolios certified by Theorem 2.
+EXACT_SETTINGS = ({"equilibrate_enable": False, "max_step_fraction": 0.95}, *RETRY_SETTINGS)
 
 
 class SolverError(RuntimeError):
