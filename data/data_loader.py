@@ -35,7 +35,8 @@ NO_DATA_MESSAGES = ("no data available", "no ticker record")
 # identity on their common dates.
 MATCH_MIN_COMMON = 20
 MATCH_MAX_MEDIAN_ABS_DIFF = 0.002
-MATCH_MIN_CORRELATION = 0.9
+MATCH_CLOSE_RETURN_DIFF = 0.01
+MATCH_MIN_CLOSE_SHARE = 0.95
 
 LOGGER = logging.getLogger(__name__)
 
@@ -182,10 +183,11 @@ def _series_agree(first: pd.Series, second: pd.Series) -> bool:
     joint = joint.replace([np.inf, -np.inf], np.nan).dropna()
     if len(joint) < MATCH_MIN_COMMON:
         return False
-    difference = (joint.iloc[:, 0] - joint.iloc[:, 1]).abs().median()
-    correlation = joint.iloc[:, 0].corr(joint.iloc[:, 1])
+    # Order statistics, because the two sources treat spin-off days differently.
+    difference = (joint.iloc[:, 0] - joint.iloc[:, 1]).abs()
     return bool(
-        difference <= MATCH_MAX_MEDIAN_ABS_DIFF and correlation >= MATCH_MIN_CORRELATION
+        difference.median() <= MATCH_MAX_MEDIAN_ABS_DIFF
+        and (difference < MATCH_CLOSE_RETURN_DIFF).mean() >= MATCH_MIN_CLOSE_SHARE
     )
 
 
