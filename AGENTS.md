@@ -27,7 +27,7 @@ python -m exp.exp3                      # application: policies and prices
 python -m exp.exp4                      # application: bound, screening, small reductions
 python -m exp.exp5                      # application: realised variance
 python -m exp.exp3 --coverage-check     # sensitivity to the coverage of index members
-./reproduce.sh                          # tests and the five experiments
+./reproduce.sh                          # tests, experiments and coverage check
 ```
 
 The experiment commands above run the paper's full configuration; there is no reduced mode

@@ -9,3 +9,4 @@ python -m exp.exp2
 python -m exp.exp3
 python -m exp.exp4
 python -m exp.exp5
+python -m exp.exp3 --coverage-check

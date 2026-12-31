@@ -46,9 +46,10 @@ python -m exp.exp2
 python -m exp.exp3
 python -m exp.exp4
 python -m exp.exp5
+python -m exp.exp3 --coverage-check   # sensitivity to the coverage of index members
 ```
 
-or `./reproduce.sh`, which runs the tests and then the five experiments. Every experiment
+or `./reproduce.sh`, which runs the tests, the five experiments and the coverage check. Every experiment
 runs the paper's full configuration (all 263 decisions for `exp3`-`exp5`); there is no
 reduced mode. Each run overwrites its files in `results/`; the numbers and verdicts in
 `results/RESULTS.md` are maintained by hand.
